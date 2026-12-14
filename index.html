@@ -14,6 +14,13 @@ main{max-width:1540px;margin:auto;padding:25px clamp(14px,3vw,44px) 28px}.headin
 .profile{padding:12px 15px 8px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.sectionhead h2,.tool-block h2,.stat-block h2{margin:0;font-size:14px;font-weight:720;display:flex;align-items:center;gap:7px}.sectionhead svg,.tool-block h2 svg,.stat-block h2 svg{color:var(--violet);width:17px;height:17px}.sectionhead span{font-size:13px;color:var(--muted);text-align:right}.profile canvas{width:100%;height:94px;display:block;margin-top:5px;touch-action:none;cursor:ns-resize}
 .rail{display:grid;gap:13px}.tools{padding:16px}.tool-block+.tool-block{margin-top:16px;border-top:1px solid #2a2c3a;padding-top:15px}.tool-block h2{margin-bottom:10px}.tools-select{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tool{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #363749;border-radius:8px;background:#1e202b;padding:9px 4px;min-height:41px;color:#c7c6d9;white-space:nowrap}.tool svg{width:16px;height:16px}.tool[aria-pressed=true]{background:#302648;color:#eadbff;border-color:#9577db}.tool:hover{border-color:#aa96e0}.helper{color:var(--muted);font-size:13px;line-height:1.55;margin:10px 0 0;min-height:40px}.height-line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;color:var(--muted)}.height-line output{color:#e6d8ff;font:700 14px ui-monospace,monospace;background:#2c2441;border-radius:5px;padding:4px 7px;white-space:nowrap}.slider{width:100%;accent-color:#b49aff;cursor:ew-resize;margin:4px 0 1px}.slider:disabled{opacity:.4;cursor:default}.ticks{display:flex;justify-content:space-between;color:var(--dim);font:12px ui-monospace,monospace}.presets{display:flex;gap:6px;flex-wrap:wrap}.preset{background:#1f202c;border:1px solid #343647;border-radius:7px;padding:6px 8px;white-space:nowrap;color:#c6c4da;font-size:13px}.preset:hover,.preset[aria-pressed=true]{border-color:#8971bc;color:#e9ddff;background:#2c2440}
 .stat-block{padding:14px 16px 16px}.stat-list{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:13px 0 15px}.stat-list div+div{border-left:1px solid #353647;padding-left:10px}.stat-list b{display:block;font-size:19px;font-weight:720;letter-spacing:-.04em;white-space:nowrap}.stat-list b small{font-size:11px;color:var(--muted);margin-left:3px}.stat-list span{color:var(--muted);font-size:12px;white-space:nowrap}.ride-btn{width:100%;border:0;border-radius:8px;min-height:44px;background:var(--lime);color:var(--ink);font-weight:790;display:flex;align-items:center;justify-content:center;gap:7px}.ride-btn:hover:not(:disabled){background:#efffbb}.ride-btn svg{width:17px;height:17px;fill:currentColor}.footnote{color:var(--muted);font-size:12px;text-align:center;margin:9px 0 0;line-height:1.4}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;padding:10px 14px;background:#232033;color:#f4ecff;border:1px solid #8577ad;border-radius:8px;box-shadow:0 6px 30px #0006;white-space:nowrap}
+dialog{border:1px solid #6b5c88;border-radius:13px;padding:19px;width:min(430px,calc(100% - 28px));color:var(--fg);background:var(--panel);box-shadow:0 16px 65px #100b20b3}
+dialog::backdrop{background:#110d1fa8}
+.share-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.share-head h2{margin:0;font-size:20px}.share-head .icon-button{width:35px;min-height:35px}
+dialog p{color:var(--muted);line-height:1.55;margin:11px 0 14px}
+.share-field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}.share-field input{width:100%;min-width:0;border:1px solid #4d425e;border-radius:8px;padding:7px;background:#12131c;color:var(--fg);font-size:16px}.share-field .ride-btn{width:auto;padding:0 11px}.share-message{min-height:20px;margin:9px 0 0;color:#d8efae;font-size:13px}
+.shared-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px;padding:8px 12px;border:1px solid #60517c;border-radius:9px;background:#241e37;color:#e7dbfb}.shared-bar .button{min-height:34px}
+@media(max-width:470px){.heading-actions #shareBtn{padding:0 7px}.heading-actions #shareBtn span{display:none}}
 .ride-layer{position:fixed;inset:0;z-index:10;background:#282943;isolation:isolate}.ride-hud{position:absolute;inset:0;pointer-events:none;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;flex-direction:column;align-items:stretch;justify-content:space-between}.ride-top{display:flex;justify-content:space-between;align-items:start;gap:8px}.ride-top .button{pointer-events:auto;background:#171621d9;min-height:42px}.ride-top .actions{display:flex;gap:7px}.ride-info{background:#181622da;padding:10px 13px;border:1px solid #beb0d451;border-radius:9px;text-align:right;min-width:115px;backdrop-filter:blur(5px)}.ride-info b{font-size:29px;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.ride-info small{color:#d3c8e4;margin-left:4px}.ride-bottom{width:min(480px,83vw);align-self:center;background:#171521df;border:1px solid #b1a5c550;border-radius:8px;padding:9px 12px 10px;color:#f4edff;backdrop-filter:blur(5px)}.ride-bottom div{display:flex;justify-content:space-between;margin-bottom:7px;font-size:13px}.progress{display:block;width:100%;height:5px;accent-color:var(--lime);border:0;border-radius:9px;overflow:hidden;background:#4a465a}.progress::-webkit-progress-bar{background:#4a465a}.progress::-webkit-progress-value{background:var(--lime)}.progress::-moz-progress-bar{background:var(--lime)}.result{pointer-events:auto;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(360px,92vw);padding:22px;border:1px solid #8273a0;border-radius:14px;background:#201b30ed;backdrop-filter:blur(8px);text-align:center;box-shadow:0 16px 70px #17102399}.result h2{margin:0;font-size:26px}.result p{color:#dbd1e9;margin:10px 0 17px}.result .button{margin-top:9px;width:100%}
 @media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr) 246px;gap:11px}.tools,.stat-block{padding-left:12px;padding-right:12px}.stat-list div+div{padding-left:6px}}
 @media(max-width:680px){.top{height:63px;gap:9px;padding:0 12px}.brand strong{font-size:15px}.brand small{font-size:8px}.brand{gap:7px}.mark{width:33px;height:33px}.mark svg{width:22px;height:22px}.mode button{padding:5px 8px;font-size:13px}.mode svg{display:none}.save span{display:none}main{padding-top:17px}.heading{margin-bottom:12px;align-items:start}.heading p{font-size:13px}.heading h1{margin-bottom:5px}.heading-actions{gap:4px}.heading-actions .icon-button{width:33px;min-height:34px}.heading-actions .button{padding:0 7px;min-height:34px}.heading-actions .clear span{display:none}.workspace{grid-template-columns:1fr}.viewport{height:clamp(315px,53svh,540px)}.rail{grid-template-columns:minmax(0,1fr)}.left{gap:10px}.rail{gap:10px}.tool-block+.tool-block{margin-top:13px;padding-top:12px}.tools,.stat-block{padding:13px}.profile{padding:10px 10px 5px}.profile canvas{height:85px}.mobile-ride{position:sticky;bottom:0;z-index:3;margin:12px -14px -28px;padding:8px 14px max(8px,env(safe-area-inset-bottom));background:#101118f5;border-top:1px solid #343446}.footnote{font-size:13px}}
@@ -38,6 +45,8 @@ main{max-width:1540px;margin:auto;padding:25px clamp(14px,3vw,44px) 28px}.headin
 <symbol id="height" viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4m-8 10 4 4 4-4"/></symbol>
 <symbol id="layout" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM10 5v14m0-8h10"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 7-2 2a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 6a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-2 2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="m12 5-7 7 7 7M5 12h14"/></symbol>
 </svg>
 <header class="top">
@@ -49,11 +58,13 @@ main{max-width:1540px;margin:auto;padding:25px clamp(14px,3vw,44px) 28px}.headin
   <div class="heading">
     <div><h1>轨道工坊</h1><p>画出你的路线，坐上第一排试一圈。</p></div>
     <div class="heading-actions">
+      <button class="button" id="shareBtn" aria-label="分享轨道" title="分享轨道"><svg><use href="#link"/></svg><span>分享</span></button>
       <button class="icon-button" id="undoBtn" aria-label="撤销" title="撤销"><svg><use href="#undo"/></svg></button>
       <button class="icon-button" id="redoBtn" aria-label="重做" title="重做"><svg><use href="#redo"/></svg></button>
       <button class="button clear" id="clearBtn" aria-label="清空轨道" title="清空轨道，可撤销"><svg><use href="#trash"/></svg><span>清空</span></button>
     </div>
   </div>
+  <div class="shared-bar" id="sharedBar" hidden><span>正在体验分享轨道，修改仅在本页保留。</span><button class="button" id="returnDraft">返回我的轨道</button></div>
   <div class="workspace">
     <div class="left">
       <section class="frame" aria-label="轨道视图">
@@ -77,6 +88,12 @@ main{max-width:1540px;margin:auto;padding:25px clamp(14px,3vw,44px) 28px}.headin
   </div>
   <div class="mobile-ride"><button class="ride-btn" id="mobileRideBtn"><svg><use href="#play"/></svg>开始试乘</button></div>
 </main>
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+  <div class="share-head"><h2 id="shareTitle">分享这条轨道</h2><form method="dialog"><button class="icon-button" aria-label="关闭分享"><svg><use href="#close"/></svg></button></form></div>
+  <p>朋友打开链接就能看到同一条轨道，直接坐上第一排。</p>
+  <div class="share-field"><input id="shareLink" aria-label="轨道链接" readonly><button id="copyLink" class="ride-btn">复制链接</button></div>
+  <p class="share-message" id="shareMessage" role="status"></p>
+</dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 <section class="ride-layer" id="rideLayer" aria-label="第一人称试乘" hidden>
   <canvas id="rideCanvas" aria-label="第一人称过山车画面"></canvas>
@@ -105,6 +122,10 @@ const mix=(a,b,t)=>V(lerp(a.x,b.x,t),lerp(a.y,b.y,t),lerp(a.z,b.z,t));
 const distance=(a,b)=>mag(sub(a,b));
 const up=V(0,1,0);
 const key='skyrail-layout-v1';
+const sharePrefix='#track=';
+const trackVersion=1;
+const maxNodes=100;
+const bytesPerNode=6;
 const presets={
   valley:[[-144,12,107],[-135,27,42],[-102,67,-26],[-55,82,-86],[6,63,-98],[76,19,-44],[125,32,13],[121,52,69],[69,34,105],[8,15,77],[-23,27,22],[15,19,-3],[59,10,27]],
   ridge:[[-167,14,95],[-148,42,34],[-105,79,-20],[-37,111,-81],[34,96,-95],[79,37,-70],[100,11,-13],[134,22,54],[109,29,110],[55,14,120],[-10,12,98]],
@@ -115,13 +136,13 @@ const copy=nodes=>nodes.map(p=>V(p.x,p.y,p.z));
 let nodes=nodesFor('valley'), preset='valley', selected=-1, tool='draw', view='perspective', zoom=1;
 try{
   const saved=JSON.parse(localStorage.getItem(key));
-  if(saved&&Array.isArray(saved.nodes)&&saved.nodes.length<=100&&saved.nodes.every(p=>p&&[p.x,p.y,p.z].every(Number.isFinite))){
+  if(saved&&Array.isArray(saved.nodes)&&saved.nodes.length<=maxNodes&&saved.nodes.every(p=>p&&[p.x,p.y,p.z].every(Number.isFinite))){
     nodes=saved.nodes.map(p=>V(clamp(p.x,-218,218),clamp(p.y,5,120),clamp(p.z,-184,184)));
     preset=Object.hasOwn(presets,saved.preset)?saved.preset:null;
   }
 }catch{}
 const undo=[],redo=[];
-let track, drag=null, profileDrag=null, sliderBefore=null, ride=null, editorFrame=0;
+let track, drag=null, profileDrag=null, sliderBefore=null, ride=null, editorFrame=0, personalTrack=null;
 let toastTimer;
 const notice=message=>{
   const toast=$('toast');toast.textContent=message;toast.hidden=false;
@@ -130,6 +151,11 @@ const notice=message=>{
 function state(){return {nodes:copy(nodes),preset,selected};}
 function save(){
   const label=$('saveState');
+  if(personalTrack){
+    label.querySelector('span').textContent='分享轨道';
+    label.title='正在查看分享轨道';
+    return;
+  }
   try{localStorage.setItem(key,JSON.stringify({nodes,preset}));label.querySelector('span').textContent='进度已保存';label.title='轨道已保存到此浏览器';}
   catch{label.querySelector('span').textContent='仅当前会话';label.title='浏览器未允许本机保存';}
 }
@@ -189,6 +215,8 @@ function canRide(){return nodes.length>=2&&track.length>=18;}
 function updateUI(){
   buttons.undo.disabled=!undo.length;buttons.redo.disabled=!redo.length;buttons.clear.disabled=!nodes.length;
   buttons.ride.disabled=buttons.mobileRide.disabled=$('rideTab').disabled=!canRide();
+  $('shareBtn').disabled=!canRide();
+  $('sharedBar').hidden=!personalTrack;
   pressed('drawTool',tool==='draw');pressed('editTool',tool==='edit');
   pressed('perspectiveBtn',view==='perspective');pressed('planBtn',view==='plan');
   const isSelected=selected>=0&&selected<nodes.length;
@@ -555,8 +583,8 @@ function moveEditor(event){
     const p=worldAt(point,14);if(!p)return;
     if(!drag.changed){nodes=[drag.start];selected=-1;preset=null;drag.changed=true;}
     const last=nodes.at(-1),delta=distance(last,p);
-    if(delta<8||nodes.length>=100)return;
-    const stepCount=Math.min(Math.max(1,Math.floor(delta/14)),100-nodes.length);
+    if(delta<8||nodes.length>=maxNodes)return;
+    const stepCount=Math.min(Math.max(1,Math.floor(delta/14)),maxNodes-nodes.length);
     for(let i=1;i<=stepCount;i++)nodes.push(mix(last,p,i/stepCount));
   }else{
     const original=drag.before.nodes[drag.index],p=worldAt(point,original.y);
@@ -611,6 +639,103 @@ function endProfile(event,cancelled){
 profile.addEventListener('pointerup',event=>endProfile(event,false));
 profile.addEventListener('pointercancel',event=>endProfile(event,true));
 profile.addEventListener('lostpointercapture',event=>endProfile(event,true));
+function encodeTrack(points){
+  const data=new DataView(new ArrayBuffer(1+points.length*bytesPerNode));
+  data.setUint8(0,trackVersion);
+  points.forEach(({x,y,z},index)=>{
+    const position=1+index*bytesPerNode;
+    data.setInt16(position,Math.round(x*100));
+    data.setInt16(position+2,Math.round(y*100));
+    data.setInt16(position+4,Math.round(z*100));
+  });
+  const binary=String.fromCharCode(...new Uint8Array(data.buffer));
+  return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function decodeTrack(token){
+  const maxLength=Math.ceil((1+maxNodes*bytesPerNode)*4/3);
+  if(!token||token.length>maxLength||!/^[A-Za-z0-9_-]+$/.test(token))return null;
+  try{
+    const binary=atob(token.replace(/-/g,'+').replace(/_/g,'/'));
+    const count=(binary.length-1)/bytesPerNode;
+    if(!Number.isInteger(count)||count<2||count>maxNodes)return null;
+    const data=new DataView(Uint8Array.from(binary,c=>c.charCodeAt(0)).buffer);
+    if(data.getUint8(0)!==trackVersion)return null;
+    const points=[];
+    for(let i=0;i<count;i++){
+      const position=1+i*bytesPerNode;
+      const point=V(data.getInt16(position)/100,data.getInt16(position+2)/100,data.getInt16(position+4)/100);
+      if(Math.abs(point.x)>218||Math.abs(point.z)>184||point.y<5||point.y>120)return null;
+      points.push(point);
+    }
+    return points;
+  }catch{return null;}
+}
+function finishPendingEdit(){
+  finishSlider();
+  const before=drag?.before??profileDrag?.before;
+  drag=null;profileDrag=null;
+  if(before)restore(before);
+}
+function returnToDraft(removeHash){
+  if(!personalTrack)return;
+  finishPendingEdit();
+  const {layout,previousUndo,previousRedo}=personalTrack;
+  personalTrack=null;
+  undo.splice(0,undo.length,...previousUndo);
+  redo.splice(0,redo.length,...previousRedo);
+  if(removeHash){
+    const url=new URL(window.location.href);
+    url.hash='';
+    window.history.replaceState(window.history.state,'',url);
+  }
+  restore(layout);
+}
+function loadSharedTrack(){
+  const hash=window.location.hash;
+  if(!hash.startsWith(sharePrefix)){
+    returnToDraft(false);
+    return;
+  }
+  const shared=decodeTrack(hash.slice(sharePrefix.length));
+  if(!shared||buildTrack(shared).length<18){
+    returnToDraft(false);
+    notice('这个分享链接无法读取。');
+    return;
+  }
+  if(ride)closeRide();
+  finishPendingEdit();
+  personalTrack??={layout:state(),previousUndo:undo.slice(),previousRedo:redo.slice()};
+  undo.length=0;redo.length=0;
+  nodes=shared;preset=null;selected=-1;
+  updateTrack();save();
+}
+$('returnDraft').onclick=()=>returnToDraft(true);
+$('shareBtn').onclick=()=>{
+  if(!canRide())return;
+  const url=new URL(window.location.href);
+  const token=encodeTrack(nodes);
+  if(buildTrack(decodeTrack(token)).length<18){
+    notice('轨道太短，画长一点就能分享。');
+    return;
+  }
+  url.hash=sharePrefix+token;
+  $('shareLink').value=url.href;
+  $('shareMessage').textContent='';
+  $('shareDialog').showModal();
+  $('copyLink').focus();
+};
+$('shareLink').onclick=()=>$('shareLink').select();
+$('copyLink').onclick=async()=>{
+  const input=$('shareLink');
+  try{
+    await navigator.clipboard.writeText(input.value);
+    $('shareMessage').textContent='链接已复制。';
+  }catch{
+    input.focus();input.select();
+    $('shareMessage').textContent='链接已选中，可以手动复制。';
+  }
+};
+window.addEventListener('hashchange',loadSharedTrack);
 const slider=$('heightSlider');
 slider.addEventListener('input',()=>{
   if(selected<0||!nodes[selected])return;
@@ -740,7 +865,7 @@ window.addEventListener('keydown',event=>{
 new ResizeObserver(invalidate).observe(editor);
 new ResizeObserver(invalidate).observe(profile);
 window.addEventListener('resize',()=>{if(ride&&(ride.paused||ride.finished))renderRide(performance.now());});
-updateTrack();save();
+updateTrack();save();loadSharedTrack();
 </script>
 </body>
 </html>
