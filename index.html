@@ -24,7 +24,19 @@ dialog p{color:var(--muted);line-height:1.55;margin:11px 0 14px}
 .ride-layer{position:fixed;inset:0;z-index:10;background:#282943;isolation:isolate}.ride-hud{position:absolute;inset:0;pointer-events:none;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;flex-direction:column;align-items:stretch;justify-content:space-between}.ride-top{display:flex;justify-content:space-between;align-items:start;gap:8px}.ride-top .button{pointer-events:auto;background:#171621d9;min-height:42px}.ride-top .actions{display:flex;gap:7px}.ride-info{background:#181622da;padding:10px 13px;border:1px solid #beb0d451;border-radius:9px;text-align:right;min-width:115px;backdrop-filter:blur(5px)}.ride-info b{font-size:29px;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.ride-info small{color:#d3c8e4;margin-left:4px}.ride-bottom{width:min(480px,83vw);align-self:center;background:#171521df;border:1px solid #b1a5c550;border-radius:8px;padding:9px 12px 10px;color:#f4edff;backdrop-filter:blur(5px)}.ride-bottom div{display:flex;justify-content:space-between;margin-bottom:7px;font-size:13px}.progress{display:block;width:100%;height:5px;accent-color:var(--lime);border:0;border-radius:9px;overflow:hidden;background:#4a465a}.progress::-webkit-progress-bar{background:#4a465a}.progress::-webkit-progress-value{background:var(--lime)}.progress::-moz-progress-bar{background:var(--lime)}.result{pointer-events:auto;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(360px,92vw);padding:22px;border:1px solid #8273a0;border-radius:14px;background:#201b30ed;backdrop-filter:blur(8px);text-align:center;box-shadow:0 16px 70px #17102399}.result h2{margin:0;font-size:26px}.result p{color:#dbd1e9;margin:10px 0 17px}.result .button{margin-top:9px;width:100%}
 @media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr) 246px;gap:11px}.tools,.stat-block{padding-left:12px;padding-right:12px}.stat-list div+div{padding-left:6px}}
 @media(max-width:680px){.top{height:63px;gap:9px;padding:0 12px}.brand strong{font-size:15px}.brand small{font-size:8px}.brand{gap:7px}.mark{width:33px;height:33px}.mark svg{width:22px;height:22px}.mode button{padding:5px 8px;font-size:13px}.mode svg{display:none}.save span{display:none}main{padding-top:17px}.heading{margin-bottom:12px;align-items:start}.heading p{font-size:13px}.heading h1{margin-bottom:5px}.heading-actions{gap:4px}.heading-actions .icon-button{width:33px;min-height:34px}.heading-actions .button{padding:0 7px;min-height:34px}.heading-actions .clear span{display:none}.workspace{grid-template-columns:1fr}.viewport{height:clamp(315px,53svh,540px)}.rail{grid-template-columns:minmax(0,1fr)}.left{gap:10px}.rail{gap:10px}.tool-block+.tool-block{margin-top:13px;padding-top:12px}.tools,.stat-block{padding:13px}.profile{padding:10px 10px 5px}.profile canvas{height:85px}.mobile-ride{position:sticky;bottom:0;z-index:3;margin:12px -14px -28px;padding:8px 14px max(8px,env(safe-area-inset-bottom));background:#101118f5;border-top:1px solid #343446}.footnote{font-size:13px}}
+.draw-prompt{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:18px;color:#f3edff;text-shadow:0 1px 5px #12121d}
+.draw-prompt svg{width:34px;height:34px;padding:6px;border:1px solid #d2b5fda0;border-radius:10px;background:#30254d;color:#eed9ff}
+.draw-prompt strong{font-size:18px}.draw-prompt span{font-size:13px;color:#d7cced}
+.mobile-demo{display:none}
 @media(min-width:681px){.mobile-ride{display:none}}
+@media(max-width:680px){
+  main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .mobile-ride{position:fixed;z-index:5;inset:auto 0 0;margin:0;padding:8px max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));backdrop-filter:blur(12px)}
+  .mobile-ride .ride-btn{min-height:49px;font-size:16px}.mobile-ride .ride-btn:disabled{opacity:1;background:#252735;color:#c1bfd2;border:1px solid #44465b}
+  .mobile-demo{display:inline-flex;pointer-events:auto;position:absolute;top:14px;right:13px;background:#211b34ed;border-color:#ad8eeb66;min-height:33px;padding:0 9px;font-size:13px}
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom));max-width:calc(100% - 22px);white-space:normal}
+  .ride-top .button,.ride-info{min-height:44px}.ride-info{min-width:92px}.ride-info b{font-size:25px}
+}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
 </head>
@@ -72,6 +84,8 @@ dialog p{color:var(--muted);line-height:1.55;margin:11px 0 14px}
         <div class="framehead"><strong><svg><use href="#cube"/></svg>轨道视图</strong><div class="views" aria-label="视角"><button id="perspectiveBtn" class="active" aria-pressed="true">3D 视角</button><button id="planBtn" aria-pressed="false">俯视图</button></div></div>
         <div class="viewport"><canvas id="editor" tabindex="0" aria-label="轨道画板，拖动画轨道或使用编辑节点工具"></canvas><div class="viewport-ui">
           <div class="location"><svg><use href="#mountain"/></svg>暮色湖谷</div>
+          <button class="button mobile-demo" id="quickDemo">试试示例</button>
+          <div class="draw-prompt" id="drawPrompt" hidden><svg><use href="#draw"/></svg><strong id="drawPromptTitle">画一条轨道</strong><span>画完后点下方按钮，坐上第一排。</span></div>
           <div class="legend" id="viewHint">按住拖动，绘制新轨道</div>
           <div class="zoom"><button id="zoomOut" aria-label="缩小" title="缩小"><svg><use href="#minus"/></svg></button><button id="zoomIn" aria-label="放大" title="放大"><svg><use href="#plus"/></svg></button></div>
         </div></div>
@@ -88,7 +102,7 @@ dialog p{color:var(--muted);line-height:1.55;margin:11px 0 14px}
       <section class="panel stat-block"><h2><svg><use href="#chart"/></svg>轨道数据</h2><div class="stat-list"><div><b id="lengthVal">—</b><span>总长度</span></div><div><b id="heightVal">—</b><span>最高点</span></div><div><b id="nodesVal">—</b><span>节点数</span></div></div><button class="ride-btn" id="rideBtn"><svg><use href="#play"/></svg>开始试乘</button><p class="footnote">第一排视角 · 速度随坡度变化</p></section>
     </aside>
   </div>
-  <div class="mobile-ride"><button class="ride-btn" id="mobileRideBtn"><svg><use href="#play"/></svg>开始试乘</button></div>
+  <div class="mobile-ride"><button class="ride-btn" id="mobileRideBtn"><svg><use href="#play"/></svg><span>试乘我的轨道</span></button></div>
 </main>
 <dialog id="shareDialog" aria-labelledby="shareTitle">
   <div class="share-head"><h2 id="shareTitle">分享这条轨道</h2><form method="dialog"><button class="icon-button" aria-label="关闭分享"><svg><use href="#close"/></svg></button></form></div>
@@ -123,6 +137,11 @@ const norm=a=>mul(a,1/(mag(a)||1));
 const mix=(a,b,t)=>V(lerp(a.x,b.x,t),lerp(a.y,b.y,t),lerp(a.z,b.z,t));
 const distance=(a,b)=>mag(sub(a,b));
 const up=V(0,1,0);
+const compactMode=window.matchMedia('(max-width:680px)');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const launchSpeed=17;
+const speedLimit=46;
+const launchDelay=.24;
 const key='skyrail-layout-v1';
 const sharePrefix='#track=';
 const trackVersion=2;
@@ -137,7 +156,9 @@ const presets={
 };
 const nodesFor=name=>presets[name].map(p=>V(...p));
 const copy=nodes=>nodes.map(p=>V(p.x,p.y,p.z));
-let nodes=nodesFor('valley'), loops=[], preset='valley', selected=-1, tool='draw', view='perspective', zoom=1;
+const startOnMobile=compactMode.matches;
+let preset=startOnMobile?null:'valley';
+let nodes=preset?nodesFor(preset):[], loops=[], selected=-1, tool='draw', view=startOnMobile?'plan':'perspective', zoom=1;
 try{
   const saved=JSON.parse(localStorage.getItem(key));
   if(saved&&Array.isArray(saved.nodes)&&saved.nodes.length<=maxNodes&&saved.nodes.every(p=>p&&[p.x,p.y,p.z].every(Number.isFinite))){
@@ -313,6 +334,10 @@ function updateUI(){
   buttons.undo.disabled=!undo.length;buttons.redo.disabled=!redo.length;buttons.clear.disabled=!nodes.length;
   buttons.ride.disabled=buttons.mobileRide.disabled=$('rideTab').disabled=!canRide();
   $('shareBtn').disabled=!canRide();
+  buttons.mobileRide.querySelector('span').textContent=canRide()?'试乘我的轨道':'先在画板上画一条线';
+  $('drawPrompt').hidden=nodes.length>0;
+  $('drawPromptTitle').textContent=compactMode.matches?'用手指画轨道':'在画板上拖动';
+  $('quickDemo').hidden=nodes.length>0;
   $('sharedBar').hidden=!personalTrack;
   $('addLoop').disabled=track.base.length<37||loops.length>=maxLoops;
   $('removeLoop').disabled=!loops.length;
@@ -328,7 +353,7 @@ function updateUI(){
   $('heightOutput').textContent=isSelected?Math.round(nodes[selected].y)+' m':'—';
   if(isSelected)$('heightSlider').value=Math.round(nodes[selected].y);
   editor.classList.toggle('editing',tool==='edit');
-  $('viewHint').textContent=tool==='draw'?'按住拖动，绘制新轨道':'拖动节点移动位置';
+  $('viewHint').textContent=tool==='draw'?(compactMode.matches?'手指拖动，画一条新轨道':'按住拖动，绘制新轨道'):'拖动节点移动位置';
   $('toolHint').textContent=tool==='draw'?'在画板上按住拖动。每次绘制会生成一条新路线，可撤销。':'点选节点调整高度，拖动节点改变位置。';
   $('profileHint').textContent=nodes.length?'上下拖动紫色节点调坡度':'画完轨道后可调坡度';
   for(const b of document.querySelectorAll('.preset'))b.setAttribute('aria-pressed',String(b.dataset.preset===preset));
@@ -339,7 +364,7 @@ function updateUI(){
   $('zoomIn').disabled=zoom>=1.8;$('zoomOut').disabled=zoom<=.65;
 }
 function surface(canvas){
-  const width=canvas.clientWidth,height=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,1.75);
+  const width=canvas.clientWidth,height=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,canvas===rideCanvas&&compactMode.matches?1.5:1.75);
   if(!width||!height)return null;
   if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
@@ -489,6 +514,18 @@ function sky(ctx,w,h,cam){
   }
 }
 const terrain=[V(-2300,0,-2300),V(2300,0,-2300),V(2300,0,2300),V(-2300,0,2300)];
+const railFrames=new WeakMap();
+function railFrameSamples(route){
+  let frames=railFrames.get(route);
+  if(!frames){
+    frames=route.samples.map(({p,s})=>{
+      const tangent=forward(route,s,2),axis=trackSide(route,s,tangent);
+      return {p,axis,under:sub(p,mul(cross(axis,tangent),1.7)),inLoop:Boolean(loopAt(route,s))};
+    });
+    railFrames.set(route,frames);
+  }
+  return frames;
+}
 function scene(surface,cam,route,showNodes=false,firstPerson=false){
   const {ctx,w,h}=surface;
   ctx.lineCap='round';ctx.lineJoin='round';
@@ -527,10 +564,9 @@ function scene(surface,cam,route,showNodes=false,firstPerson=false){
   }
   if(route.samples.length>1){
     const railWidth=firstPerson?1.18:1.72;
-    const rails=route.samples.map(({p,s})=>{
-      const tangent=forward(route,s,2),axis=trackSide(route,s,tangent),side=mul(axis,railWidth);
-      const under=sub(p,mul(cross(axis,tangent),1.7));
-      return {left:add(p,side),right:sub(p,side),p,under,inLoop:Boolean(loopAt(route,s))};
+    const rails=railFrameSamples(route).map(({p,axis,under,inLoop})=>{
+      const side=mul(axis,railWidth);
+      return {left:add(p,side),right:sub(p,side),p,under,inLoop};
     });
     for(let i=1;i<rails.length;i++){
       const a=rails[i-1],b=rails[i];
@@ -684,7 +720,7 @@ editor.addEventListener('pointerdown',event=>{
   const point=pointOn(editor,event),before=state();
   if(tool==='draw'){
     const start=worldAt(point,14);if(!start)return;
-    drag={pointer:event.pointerId,before,point,start,drawing:true,changed:false};
+    drag={pointer:event.pointerId,before,point,start,spacing:8,drawing:true,changed:false};
   }else{
     const w=editor.clientWidth,h=editor.clientHeight;
     const project=view==='plan'?planTransform(w,h).apply:p=>projected(editCamera(w,h),p);
@@ -697,26 +733,50 @@ editor.addEventListener('pointerdown',event=>{
   }
   event.preventDefault();editor.setPointerCapture(event.pointerId);
 });
+function extendStroke(point,final){
+  const p=worldAt(point,14);
+  if(!p||(!drag.changed&&Math.hypot(point.x-drag.point.x,point.y-drag.point.y)<5))return false;
+  const last=drag.changed?nodes.at(-1):drag.start,delta=distance(last,p);
+  if(delta<(final?3:drag.spacing))return false;
+  if(!drag.changed){nodes=[drag.start];loops=[];selected=-1;preset=null;drag.changed=true;}
+  if(nodes.length>=maxNodes){
+    nodes=nodes.filter((_,i)=>i%2===0||i===nodes.length-1);
+    drag.spacing*=1.45;
+  }
+  const stepCount=Math.min(Math.max(1,Math.floor(delta/(drag.spacing*1.75))),maxNodes-nodes.length);
+  for(let i=1;i<=stepCount;i++)nodes.push(mix(last,p,i/stepCount));
+  return true;
+}
 function moveEditor(event){
   if(!drag||drag.pointer!==event.pointerId)return;
   const point=pointOn(editor,event);
-  if(!drag.changed&&Math.hypot(point.x-drag.point.x,point.y-drag.point.y)<5)return;
   if(drag.drawing){
-    const p=worldAt(point,14);if(!p)return;
-    if(!drag.changed){nodes=[drag.start];loops=[];selected=-1;preset=null;drag.changed=true;}
-    const last=nodes.at(-1),delta=distance(last,p);
-    if(delta<8||nodes.length>=maxNodes)return;
-    const stepCount=Math.min(Math.max(1,Math.floor(delta/14)),maxNodes-nodes.length);
-    for(let i=1;i<=stepCount;i++)nodes.push(mix(last,p,i/stepCount));
-  }else{
-    const original=drag.before.nodes[drag.index],p=worldAt(point,original.y);
-    if(!p)return;
-    nodes[drag.index]=V(clamp(original.x+p.x-drag.anchor.x,-218,218),original.y,clamp(original.z+p.z-drag.anchor.z,-184,184));
-    drag.changed=true;preset=null;
+    const batch=event.getCoalescedEvents?.()??[];
+    let updated=false;
+    for(const sample of batch)updated=extendStroke(pointOn(editor,sample),false)||updated;
+    if(extendStroke(point,event.type==='pointerup')||updated)updateTrack();
+    return;
+  }
+  if(!drag.changed&&Math.hypot(point.x-drag.point.x,point.y-drag.point.y)<5)return;
+  const original=drag.before.nodes[drag.index],p=worldAt(point,original.y);
+  if(!p)return;
+  nodes[drag.index]=V(clamp(original.x+p.x-drag.anchor.x,-218,218),original.y,clamp(original.z+p.z-drag.anchor.z,-184,184));
+  drag.changed=true;preset=null;updateTrack();
+}
+editor.addEventListener('pointermove',moveEditor);
+function addStarterHill(){
+  const base=track.base;
+  if(base.length<46||nodes.length<4)return;
+  // Leave a shallow entry and a clear drop, so a freehand route feels like a coaster immediately.
+  const peak=14+Math.min(29,base.length*.16);
+  for(let i=0;i<nodes.length;i++){
+    const t=base.distances[i]/base.length;
+    if(t<.28)nodes[i].y=lerp(14,peak,(1-Math.cos(Math.PI*t/.28))/2);
+    else if(t<.67)nodes[i].y=lerp(peak,7,(1-Math.cos(Math.PI*(t-.28)/.39))/2);
+    else nodes[i].y=lerp(7,10,(1-Math.cos(Math.PI*(t-.67)/.33))/2);
   }
   updateTrack();
 }
-editor.addEventListener('pointermove',moveEditor);
 function endEditor(event,cancelled){
   if(!drag||drag.pointer!==event.pointerId)return;
   if(!cancelled)moveEditor(event);
@@ -725,8 +785,11 @@ function endEditor(event,cancelled){
     if(cancelled||(previous.drawing&&!canRide())){
       restore(previous.before);
       if(!cancelled)notice('再画长一点，就可以试乘。');
-    }else remember(previous.before);
-  }else if(previous.drawing&&!cancelled)notice('按住并拖动，画一条轨道。');
+    }else{
+      if(previous.drawing)addStarterHill();
+      remember(previous.before);
+    }
+  }else if(previous.drawing&&!cancelled)notice('拖动画一条轨道。');
 }
 editor.addEventListener('pointerup',event=>endEditor(event,false));
 editor.addEventListener('pointercancel',event=>endEditor(event,true));
@@ -888,12 +951,12 @@ buttons.clear.onclick=()=>{
   const before=state();nodes=[];loops=[];preset=null;selected=-1;tool='draw';
   updateTrack();remember(before);notice('轨道已清空，可撤销。');
 };
-for(const button of document.querySelectorAll('.preset')){
-  button.onclick=()=>{
-    const before=state();preset=button.dataset.preset;nodes=nodesFor(preset);loops=preset==='loop'?[.46]:[];selected=-1;
-    updateTrack();remember(before);
-  };
+function loadPreset(name){
+  const before=state();preset=name;nodes=nodesFor(name);loops=name==='loop'?[.46]:[];selected=-1;
+  updateTrack();remember(before);
 }
+for(const button of document.querySelectorAll('.preset'))button.onclick=()=>loadPreset(button.dataset.preset);
+$('quickDemo').onclick=()=>loadPreset('loop');
 let rideFrame=0,returnFocus=null;
 function showRide(){
   if(!canRide())return;
@@ -908,7 +971,7 @@ function showRide(){
 function startRide(){
   const route=track;
   $('result').hidden=true;
-  ride={route,s:0,v:4.4,best:0,last:0,elapsed:0,started:0,paused:false,finished:false};
+  ride={route,s:0,v:launchSpeed,best:0,last:0,elapsed:0,started:0,paused:false,finished:false};
   $('pauseBtn').disabled=false;setPauseLabel(false);
   cancelAnimationFrame(rideFrame);rideFrame=requestAnimationFrame(renderRide);
 }
@@ -929,13 +992,14 @@ function closeRide(){
   document.querySelector('main').inert=false;document.querySelector('.top').inert=false;
   pressed('editTab',true);pressed('rideTab',false);returnFocus?.focus();invalidate();
 }
-function rideCamera(sc,route,s){
+function rideCamera(sc,route,s,speed=0){
   const p=at(route,s),direction=forward(route,s,3.3),ahead=forward(route,s+5,3.3);
   const heading=norm(add(mul(direction,.66),mul(ahead,.34)));
   const side=trackSide(route,s,heading),carUp=cross(side,heading);
   const eye=add(p,mul(carUp,2.45)),target=add(eye,mul(heading,10));
   const bank=clamp(cross(direction,ahead).y*1.16,-.42,.42);
-  return camera(eye,target,Math.max(sc.h*.69,sc.w*.55),sc.w*.5,sc.h*.46,bank,side);
+  const zoomAtSpeed=reducedMotion.matches?1:lerp(1,.77,clamp((speed-launchSpeed)/(speedLimit-launchSpeed),0,1));
+  return camera(eye,target,Math.max(sc.h*.69,sc.w*.55)*zoomAtSpeed,sc.w*.5,sc.h*.46,bank,side);
 }
 function drawHood({ctx,w,h}){
   const center=w*.5,wide=Math.min(w*.36,h*.69),top=h*.855;
@@ -944,35 +1008,62 @@ function drawHood({ctx,w,h}){
   ctx.fillStyle=gradient;ctx.fill();ctx.strokeStyle='#d08971';ctx.lineWidth=3;ctx.stroke();
   ctx.beginPath();ctx.moveTo(center-wide*.63,h);ctx.quadraticCurveTo(center-wide*.51,top+27,center-wide*.20,top+23);ctx.quadraticCurveTo(center,top+20,center+wide*.20,top+23);ctx.quadraticCurveTo(center+wide*.51,top+27,center+wide*.63,h);ctx.lineWidth=4;ctx.strokeStyle='#805571';ctx.stroke();
 }
+function drawSpeedStreaks({ctx,w,h},speed,elapsed){
+  const intensity=clamp((speed-22)/24,0,1);
+  if(!intensity||reducedMotion.matches)return;
+  const centerX=w*.5,centerY=h*.46;
+  ctx.save();
+  ctx.lineCap='round';
+  for(let i=0;i<22;i++){
+    const angle=(i/22)*Math.PI*2;
+    const edgeX=Math.cos(angle)*w*.62,edgeY=Math.sin(angle)*h*.62;
+    const phase=(elapsed*(.52+speed*.015)+i*.618)%1;
+    const depth=.69+phase*.42,span=.035+intensity*.068*phase;
+    ctx.globalAlpha=intensity*.22*Math.sin(phase*Math.PI);
+    segment(ctx,{x:centerX+edgeX*(depth-span),y:centerY+edgeY*(depth-span)},
+      {x:centerX+edgeX*depth,y:centerY+edgeY*depth},'#f5e8dc',1.3);
+  }
+  ctx.restore();
+}
+function advanceRide(sim,dt){
+  if(sim.paused||sim.finished)return;
+  const {route}=sim;
+  const beforeLaunch=Math.max(0,launchDelay-sim.started);
+  sim.started+=dt;
+  let remaining=Math.max(0,dt-beforeLaunch);
+  while(remaining>0&&!sim.finished){
+    const step=Math.min(remaining,.024);
+    remaining-=step;
+    const dir=forward(route,sim.s,3),left=route.length-sim.s;
+    const loop=loopAt(route,sim.s);
+    const approach=route.loops.some(l=>sim.s>=l.start-22&&sim.s<l.start+5);
+    const target=approach?38:32;
+    const drive=clamp((target-sim.v)*2.2,0,approach?19:16);
+    const acceleration=-13.4*dir.y+drive-.30-.00125*sim.v*sim.v;
+    const lowest=loop?13:4;
+    const brakeLimit=Math.min(speedLimit,Math.max(lowest,Math.sqrt(left*48)));
+    sim.v=clamp(sim.v+acceleration*step,lowest,brakeLimit);
+    sim.s=Math.min(route.length,sim.s+sim.v*step);
+    sim.elapsed+=step;sim.best=Math.max(sim.best,sim.v);
+    if(sim.s>=route.length){sim.finished=true;sim.v=0;}
+  }
+}
 function renderRide(time){
   if(!ride)return;
   const {route}=ride;
-  const dt=ride.last?Math.min(.05,(time-ride.last)/1000):0;
+  const dt=ride.last?clamp((time-ride.last)/1000,0,.12):0;
   ride.last=time;
-  if(!ride.paused&&!ride.finished){
-    ride.started+=dt;
-    if(ride.started>.85){
-      const dir=forward(route,ride.s,3),left=route.length-ride.s;
-      const loop=loopAt(route,ride.s);
-      const approach=route.loops.some(l=>ride.s>=l.start-28&&ride.s<l.start+6);
-      const drive=approach&&ride.v<24?8:dir.y>-.04&&ride.v<7.7?2.2:0;
-      const acceleration=-9.81*dir.y+drive-.15-.0038*ride.v*ride.v;
-      const lowest=loop?8:2.5,brakeLimit=left<24?Math.max(lowest,Math.sqrt(left*8)):29;
-      ride.v=clamp(ride.v+acceleration*dt,lowest,brakeLimit);
-      ride.s=Math.min(route.length,ride.s+ride.v*dt);
-      ride.elapsed+=dt;ride.best=Math.max(ride.best,ride.v);
-      if(ride.s>=route.length){ride.finished=true;ride.v=0;}
-    }
-  }
+  advanceRide(ride,dt);
   const sc=surface(rideCanvas);
   if(sc){
-    scene(sc,rideCamera(sc,route,ride.s),route,false,true);
+    scene(sc,rideCamera(sc,route,ride.s,ride.v),route,false,true);
+    drawSpeedStreaks(sc,ride.v,ride.elapsed);
     drawHood(sc);
   }
   const percentage=Math.floor(100*ride.s/route.length);
   $('speedVal').textContent=String(Math.round(ride.v*3.6));
   $('ridePercent').textContent=percentage+'%';$('rideProgress').value=percentage;
-  $('ridePhase').textContent=ride.finished?'已到达终点':ride.paused?'已暂停':ride.started<=.85?'准备发车':loopAt(route,ride.s)?'回环中':forward(route,ride.s,4).y>.25?'爬坡中':'第一排';
+  $('ridePhase').textContent=ride.finished?'已到达终点':ride.paused?'已暂停':ride.started<launchDelay?'准备发车':loopAt(route,ride.s)?'回环中':forward(route,ride.s,4).y<-.24?'俯冲中':ride.elapsed<1?'高速发车':'第一排';
   if(ride.finished){
     $('pauseBtn').disabled=true;
     $('resultStats').textContent='用时 '+Math.round(ride.elapsed)+' 秒 · 最高时速 '+Math.round(ride.best*3.6)+' km/h';
@@ -998,6 +1089,8 @@ window.addEventListener('keydown',event=>{
 new ResizeObserver(invalidate).observe(editor);
 new ResizeObserver(invalidate).observe(profile);
 window.addEventListener('resize',()=>{if(ride&&(ride.paused||ride.finished))renderRide(performance.now());});
+compactMode.addEventListener('change',updateUI);
+document.addEventListener('visibilitychange',()=>{if(ride)ride.last=0;});
 updateTrack();save();loadSharedTrack();
 </script>
 </body>
