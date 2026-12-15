@@ -27,7 +27,12 @@ dialog p{color:var(--muted);line-height:1.55;margin:11px 0 14px}
 .draw-prompt{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:18px;color:#f3edff;text-shadow:0 1px 5px #12121d}
 .draw-prompt svg{width:34px;height:34px;padding:6px;border:1px solid #d2b5fda0;border-radius:10px;background:#30254d;color:#eed9ff}
 .draw-prompt strong{font-size:18px}.draw-prompt span{font-size:13px;color:#d7cced}
-.mobile-demo{display:none}
+.mobile-demo{display:inline-flex;pointer-events:auto;position:absolute;top:14px;right:13px;background:#211b34ed;border-color:#ad8eeb66;min-height:33px;padding:0 9px;font-size:13px}
+.viewport.side-view .location{display:none}
+.viewport.side-view{background:#20273a}
+.viewport.side-view canvas{cursor:crosshair}
+.viewport.side-view canvas.editing{cursor:grab}
+@media(max-width:420px){.framehead strong svg{display:none}.framehead .views button{padding-inline:7px}}
 @media(min-width:681px){.mobile-ride{display:none}}
 @media(max-width:680px){
   main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
@@ -69,7 +74,7 @@ dialog p{color:var(--muted);line-height:1.55;margin:11px 0 14px}
 </header>
 <main>
   <div class="heading">
-    <div><h1>轨道工坊</h1><p>画出你的路线，坐上第一排试一圈。</p></div>
+    <div><h1>轨道工坊</h1><p>从侧面画出起伏和回环，再坐上第一排。</p></div>
     <div class="heading-actions">
       <button class="button" id="shareBtn" aria-label="分享轨道" title="分享轨道"><svg><use href="#link"/></svg><span>分享</span></button>
       <button class="icon-button" id="undoBtn" aria-label="撤销" title="撤销"><svg><use href="#undo"/></svg></button>
@@ -81,12 +86,12 @@ dialog p{color:var(--muted);line-height:1.55;margin:11px 0 14px}
   <div class="workspace">
     <div class="left">
       <section class="frame" aria-label="轨道视图">
-        <div class="framehead"><strong><svg><use href="#cube"/></svg>轨道视图</strong><div class="views" aria-label="视角"><button id="perspectiveBtn" class="active" aria-pressed="true">3D 视角</button><button id="planBtn" aria-pressed="false">俯视图</button></div></div>
-        <div class="viewport"><canvas id="editor" tabindex="0" aria-label="轨道画板，拖动画轨道或使用编辑节点工具"></canvas><div class="viewport-ui">
+        <div class="framehead"><strong><svg><use href="#cube"/></svg><span id="viewTitle">轨道侧面</span></strong><div class="views" aria-label="视角"><button id="sectionBtn" class="active" aria-pressed="true">纵切面</button><button id="perspectiveBtn" aria-pressed="false">3D 预览</button><button id="planBtn" aria-pressed="false">俯视图</button></div></div>
+        <div class="viewport" id="editorViewport"><canvas id="editor" tabindex="0" aria-label="轨道画板，拖动画轨道或使用编辑节点工具"></canvas><div class="viewport-ui">
           <div class="location"><svg><use href="#mountain"/></svg>暮色湖谷</div>
-          <button class="button mobile-demo" id="quickDemo">试试示例</button>
-          <div class="draw-prompt" id="drawPrompt" hidden><svg><use href="#draw"/></svg><strong id="drawPromptTitle">画一条轨道</strong><span>画完后点下方按钮，坐上第一排。</span></div>
-          <div class="legend" id="viewHint">按住拖动，绘制新轨道</div>
+          <button class="button mobile-demo" id="quickDemo">看手绘回环</button>
+          <div class="draw-prompt" id="drawPrompt" hidden><svg><use href="#draw"/></svg><strong id="drawPromptTitle">画一条轨道</strong><span>往上画会爬坡，画一圈就能倒转。</span></div>
+          <div class="legend" id="viewHint">从起点开始，一笔画到终点</div>
           <div class="zoom"><button id="zoomOut" aria-label="缩小" title="缩小"><svg><use href="#minus"/></svg></button><button id="zoomIn" aria-label="放大" title="放大"><svg><use href="#plus"/></svg></button></div>
         </div></div>
       </section>
@@ -95,9 +100,9 @@ dialog p{color:var(--muted);line-height:1.55;margin:11px 0 14px}
     <aside class="rail" aria-label="轨道工具">
       <section class="panel tools">
         <div class="tool-block"><h2><svg><use href="#draw"/></svg>绘制工具</h2><div class="tools-select"><button id="drawTool" class="tool" aria-pressed="true"><svg><use href="#draw"/></svg>自由绘制</button><button id="editTool" class="tool" aria-pressed="false"><svg><use href="#pointer"/></svg>编辑节点</button></div><p class="helper" id="toolHint">在画板上按住拖动。每次绘制会生成一条新路线，可撤销。</p></div>
-        <div class="tool-block"><h2><svg><use href="#loop"/></svg>垂直回环</h2><div class="loop-controls"><button id="addLoop" class="tool"><svg><use href="#plus"/></svg>加入回环</button><button id="removeLoop" class="icon-button" aria-label="移除回环" title="移除回环"><svg><use href="#minus"/></svg></button></div><p class="loop-status" id="loopStatus" role="status"></p></div>
+        <div class="tool-block"><h2><svg><use href="#loop"/></svg>回环</h2><div class="loop-controls" id="presetLoopControls"><button id="addLoop" class="tool"><svg><use href="#plus"/></svg>加入回环</button><button id="removeLoop" class="icon-button" aria-label="移除回环" title="移除回环"><svg><use href="#minus"/></svg></button></div><p class="loop-status" id="loopStatus" role="status"></p></div>
         <div class="tool-block"><h2><svg><use href="#height"/></svg>节点高度</h2><div class="height-line"><label for="heightSlider" id="heightLabel">选中节点</label><output id="heightOutput" for="heightSlider">—</output></div><input class="slider" id="heightSlider" type="range" min="5" max="120" step="1" value="12" disabled><div class="ticks"><span>5 m</span><span>120 m</span></div></div>
-        <div class="tool-block"><h2><svg><use href="#layout"/></svg>示例轨道</h2><div class="presets"><button class="preset" data-preset="valley" aria-pressed="true">湖谷回旋</button><button class="preset" data-preset="ridge" aria-pressed="false">山脊俯冲</button><button class="preset" data-preset="wave" aria-pressed="false">连绵起伏</button><button class="preset" data-preset="loop" aria-pressed="false">回环试跑</button></div></div>
+        <div class="tool-block"><h2><svg><use href="#layout"/></svg>示例轨道</h2><div class="presets"><button class="preset" data-preset="valley" aria-pressed="true">湖谷回旋</button><button class="preset" data-preset="ridge" aria-pressed="false">山脊俯冲</button><button class="preset" data-preset="wave" aria-pressed="false">连绵起伏</button><button class="preset" data-preset="loop" aria-pressed="false">回环试跑</button><button class="preset" data-preset="drawn" aria-pressed="false">手绘回环</button></div></div>
       </section>
       <section class="panel stat-block"><h2><svg><use href="#chart"/></svg>轨道数据</h2><div class="stat-list"><div><b id="lengthVal">—</b><span>总长度</span></div><div><b id="heightVal">—</b><span>最高点</span></div><div><b id="nodesVal">—</b><span>节点数</span></div></div><button class="ride-btn" id="rideBtn"><svg><use href="#play"/></svg>开始试乘</button><p class="footnote">第一排视角 · 速度随坡度变化</p></section>
     </aside>
@@ -144,7 +149,7 @@ const speedLimit=46;
 const launchDelay=.24;
 const key='skyrail-layout-v1';
 const sharePrefix='#track=';
-const trackVersion=2;
+const trackVersion=3;
 const maxLoops=8;
 const maxNodes=100;
 const bytesPerNode=6;
@@ -152,18 +157,18 @@ const presets={
   valley:[[-144,12,107],[-135,27,42],[-102,67,-26],[-55,82,-86],[6,63,-98],[76,19,-44],[125,32,13],[121,52,69],[69,34,105],[8,15,77],[-23,27,22],[15,19,-3],[59,10,27]],
   ridge:[[-167,14,95],[-148,42,34],[-105,79,-20],[-37,111,-81],[34,96,-95],[79,37,-70],[100,11,-13],[134,22,54],[109,29,110],[55,14,120],[-10,12,98]],
   wave:[[-167,12,94],[-125,56,62],[-80,17,21],[-45,56,-24],[-12,16,-69],[35,55,-96],[89,24,-68],[119,52,-23],[128,17,32],[98,44,81],[43,12,111]],
-  loop:[[-173,13,104],[-146,41,80],[-115,55,53],[-84,27,26],[-55,12,0],[-21,12,-30],[15,13,-62],[56,14,-98],[96,18,-101],[132,25,-69],[160,18,-20],[165,13,32],[137,10,78]]
+  loop:[[-173,13,104],[-146,41,80],[-115,55,53],[-84,27,26],[-55,12,0],[-21,12,-30],[15,13,-62],[56,14,-98],[96,18,-101],[132,25,-69],[160,18,-20],[165,13,32],[137,10,78]],
+  drawn:[[-62,14,0],[-48,15,0],[-32,18,0],[-17,21,0],[-5,22,0],[6,27,0],[12,37,0],[12,49,0],[6,60,0],[-5,66,0],[-16,64,0],[-24,56,0],[-26,46,0],[-22,37,0],[-13,29,0],[-2,23,0],[12,19,0],[33,14,0],[57,12,0]]
 };
 const nodesFor=name=>presets[name].map(p=>V(...p));
 const copy=nodes=>nodes.map(p=>V(p.x,p.y,p.z));
-const startOnMobile=compactMode.matches;
-let preset=startOnMobile?null:'valley';
-let nodes=preset?nodesFor(preset):[], loops=[], selected=-1, tool='draw', view=startOnMobile?'plan':'perspective', zoom=1;
+let nodes=[],preset=null,loops=[],layoutMode='side',selected=-1,tool='draw',view='side',zoom=1;
 try{
   const saved=JSON.parse(localStorage.getItem(key));
   if(saved&&Array.isArray(saved.nodes)&&saved.nodes.length<=maxNodes&&saved.nodes.every(p=>p&&[p.x,p.y,p.z].every(Number.isFinite))){
     nodes=saved.nodes.map(p=>V(clamp(p.x,-218,218),clamp(p.y,5,120),clamp(p.z,-184,184)));
     preset=Object.hasOwn(presets,saved.preset)?saved.preset:null;
+    layoutMode=saved.layoutMode==='side'?'side':'plan';
     if(Array.isArray(saved.loops))loops=cleanLoops(saved.loops);
   }
 }catch{}
@@ -177,7 +182,7 @@ const notice=message=>{
 function cleanLoops(values){
   return [...new Set(values.slice(0,maxLoops).filter(n=>Number.isFinite(n)&&n>0&&n<1))];
 }
-function state(){return {nodes:copy(nodes),loops:loops.slice(),preset,selected};}
+function state(){return {nodes:copy(nodes),loops:loops.slice(),layoutMode,preset,selected};}
 function save(){
   const label=$('saveState');
   if(personalTrack){
@@ -185,7 +190,7 @@ function save(){
     label.title='正在查看分享轨道';
     return;
   }
-  try{localStorage.setItem(key,JSON.stringify({nodes,loops,preset}));label.querySelector('span').textContent='进度已保存';label.title='轨道已保存到此浏览器';}
+  try{localStorage.setItem(key,JSON.stringify({nodes,loops,layoutMode,preset}));label.querySelector('span').textContent='进度已保存';label.title='轨道已保存到此浏览器';}
   catch{label.querySelector('span').textContent='仅当前会话';label.title='浏览器未允许本机保存';}
 }
 function remember(before){
@@ -195,7 +200,7 @@ function remember(before){
   save();updateUI();
 }
 function restore(snapshot){
-  nodes=copy(snapshot.nodes);loops=snapshot.loops.slice();preset=snapshot.preset;selected=snapshot.selected;
+  nodes=copy(snapshot.nodes);loops=snapshot.loops.slice();layoutMode=snapshot.layoutMode;preset=snapshot.preset;selected=snapshot.selected;
   updateTrack();save();
 }
 function history(from,to){
@@ -259,8 +264,24 @@ function loopPoint(p,s,loop){
   const drift=loop.radius*.64*Math.sin(angle)*Math.sin(angle/2)**2;
   return add(p,add(mul(loop.heading,ahead),V(loop.right.x*drift,lift,loop.right.z*drift)));
 }
-function buildTrack(path,requestedLoops=[]){
+function buildSectionTrack(base){
+  const horizontalStart=base.samples[0]?.p.x??0;
+  const firstDirection=base.samples.find(({p})=>Math.abs(p.x-horizontalStart)>1)?.p.x??horizontalStart+1;
+  const profileAxis=V(0,0,Math.sign(firstDirection-horizontalStart));
+  // Offset successive pieces in depth so a drawn crossing has clearance in 3D.
+  const spread=Math.min(150,base.length*.22),distances=new Map();
+  let length=0,previous;
+  const samples=base.samples.map(({p,s})=>{
+    const point=V(p.x,p.y,(s/(base.length||1)-.5)*spread);
+    if(previous)length+=distance(previous,point);
+    previous=point;distances.set(s,length);
+    return {p:point,s:length};
+  });
+  return {...base,samples,length,distances:base.distances.map(s=>distances.get(s)),base,shapes:[],loops:[],profileAxis};
+}
+function buildTrack(path,requestedLoops=[],mode='plan'){
   const base=buildBaseTrack(path),shapes=[];
+  if(mode==='side')return buildSectionTrack(base);
   for(const fraction of requestedLoops){
     const shape=loopShape(base,fraction,shapes);
     if(shape)shapes.push(shape);
@@ -289,15 +310,16 @@ function buildTrack(path,requestedLoops=[]){
 }
 function loopAt(route,s){return route.loops.find(l=>s>=l.start&&s<=l.end);}
 function trackSide(route,s,direction=forward(route,s)){
+  if(route.profileAxis)return norm(sub(route.profileAxis,mul(direction,dot(route.profileAxis,direction))));
   const usual=norm(cross(direction,up)),loop=loopAt(route,s);
   if(!loop)return mag(usual)>.1?usual:V(1,0,0);
   const axis=norm(sub(loop.right,mul(direction,dot(loop.right,direction))));
   const weight=clamp(Math.min(s-loop.start,loop.end-s)/5,0,1);
   return norm(mix(usual,axis,weight));
 }
-function updateTrack(){track=buildTrack(nodes,loops);updateUI();invalidate();}
+function updateTrack(){track=buildTrack(nodes,loops,layoutMode);updateUI();invalidate();}
 function addLoopNearSelection(){
-  if(loops.length>=maxLoops)return;
+  if(layoutMode==='side'||loops.length>=maxLoops)return;
   const base=track.base;
   const origin=selected>=0?base.distances[selected]:base.length*.48;
   const candidates=[origin];
@@ -326,7 +348,12 @@ function removeLoopNearSelection(){
 }
 $('addLoop').onclick=addLoopNearSelection;
 $('removeLoop').onclick=removeLoopNearSelection;
-function setTool(next){tool=next;updateUI();invalidate();}
+function setTool(next){
+  tool=next;
+  if(next==='draw')view='side';
+  if(next==='edit')view=layoutMode==='side'?'side':view==='side'?'perspective':view;
+  updateUI();invalidate();
+}
 function setView(next){view=next;updateUI();invalidate();}
 function pressed(id,on){const button=$(id);button.setAttribute('aria-pressed',String(on));button.classList.toggle('active',on);}
 function canRide(){return nodes.length>=2&&track.length>=18;}
@@ -336,25 +363,30 @@ function updateUI(){
   $('shareBtn').disabled=!canRide();
   buttons.mobileRide.querySelector('span').textContent=canRide()?'试乘我的轨道':'先在画板上画一条线';
   $('drawPrompt').hidden=nodes.length>0;
-  $('drawPromptTitle').textContent=compactMode.matches?'用手指画轨道':'在画板上拖动';
+  $('drawPromptTitle').textContent=compactMode.matches?'用手指画轨道':'按住拖动，画一条轨道';
   $('quickDemo').hidden=nodes.length>0;
   $('sharedBar').hidden=!personalTrack;
   $('addLoop').disabled=track.base.length<37||loops.length>=maxLoops;
   $('removeLoop').disabled=!loops.length;
-  $('loopStatus').textContent=track.loops.length<loops.length?
-    track.loops.length+' 个回环 · 有回环暂时放不下':
-    loops.length?loops.length+' 个回环 · 可选节点移除附近回环':
-      '选节点可指定附近位置，也可直接加入。';
+  const manual=layoutMode==='side'||view==='side';
+  $('presetLoopControls').hidden=manual;
+  $('loopStatus').textContent=manual?'在纵切面里一笔画完整个圈，再接着画出口。':
+    track.loops.length<loops.length?track.loops.length+' 个回环 · 有回环暂时放不下':
+    loops.length?loops.length+' 个回环 · 可选节点移除附近回环':'选节点可指定附近位置，也可直接加入。';
   pressed('drawTool',tool==='draw');pressed('editTool',tool==='edit');
-  pressed('perspectiveBtn',view==='perspective');pressed('planBtn',view==='plan');
+  pressed('sectionBtn',view==='side');pressed('perspectiveBtn',view==='perspective');pressed('planBtn',view==='plan');
+  $('editorViewport').classList.toggle('side-view',view==='side');
+  $('viewTitle').textContent=view==='side'?'轨道侧面':'轨道视图';
   const isSelected=selected>=0&&selected<nodes.length;
   $('heightSlider').disabled=!isSelected;
   $('heightLabel').textContent=isSelected?'节点 '+(selected+1):'选中节点';
   $('heightOutput').textContent=isSelected?Math.round(nodes[selected].y)+' m':'—';
   if(isSelected)$('heightSlider').value=Math.round(nodes[selected].y);
   editor.classList.toggle('editing',tool==='edit');
-  $('viewHint').textContent=tool==='draw'?(compactMode.matches?'手指拖动，画一条新轨道':'按住拖动，绘制新轨道'):'拖动节点移动位置';
-  $('toolHint').textContent=tool==='draw'?'在画板上按住拖动。每次绘制会生成一条新路线，可撤销。':'点选节点调整高度，拖动节点改变位置。';
+  const preview=layoutMode==='side'&&view==='perspective';
+  $('viewHint').textContent=preview?'切回纵切面继续绘制':
+    tool==='edit'?'拖动节点移动位置':view==='side'?'从起点开始，一笔画到终点':'拖动绘制新路线';
+  $('toolHint').textContent=tool==='draw'?'把爬坡、俯冲和回环用一条线连起来。重画后可以撤销。':'拖动节点改变轨道形状，也可用滑块微调高度。';
   $('profileHint').textContent=nodes.length?'上下拖动紫色节点调坡度':'画完轨道后可调坡度';
   for(const b of document.querySelectorAll('.preset'))b.setAttribute('aria-pressed',String(b.dataset.preset===preset));
   for(const [id,val,unit] of [['lengthVal',Math.round(track.length),'m'],['heightVal',Math.round(track.height),'m'],['nodesVal',nodes.length,'']]){
@@ -583,7 +615,7 @@ function scene(surface,cam,route,showNodes=false,firstPerson=false){
       queue(p,()=>worldLine(ctx,cam,add(p,side),sub(p,side),'#b57261',firstPerson?.38:.55,true));
     }
     for(let s=4;s<route.length;s+=20){
-      if(loopAt(route,s))continue;
+      if(loopAt(route,s)||(route.profileAxis&&forward(route,s,2).x*route.profileAxis.z<.42))continue;
       const p=at(route,s),side=mul(trackSide(route,s),Math.min(4.2,p.y*.08)),base=V(p.x,0,p.z);
       queue(mix(base,p,.48),()=>{
         worldLine(ctx,cam,add(base,side),add(p,V(0,-1.8,0)),'#5f5264',1.5,true);
@@ -599,9 +631,54 @@ function scene(surface,cam,route,showNodes=false,firstPerson=false){
   ops.sort((a,b)=>b.depth-a.depth);
   for(const {paint} of ops)paint();
   if(showNodes){
-    drawNodes(ctx,nodes.map(p=>projected(cam,p)),true);
+    const displayed=route.profileAxis?route.distances.map(s=>at(route,s)):nodes;
+    drawNodes(ctx,displayed.map(p=>projected(cam,p)),true);
     markLoops(ctx,route,p=>projected(cam,p));
   }
+}
+function sectionTransform(w,h){
+  const scale=Math.max(.5,Math.min((h-97)/115,(w-63)/145))*zoom;
+  const originY=(h+scale*115)*.5+5;
+  return {
+    apply:p=>({x:w*.5+p.x*scale,y:originY-(p.y-5)*scale}),
+    inverse:p=>V(clamp((p.x-w*.5)/scale,-218,218),clamp((originY-p.y)/scale+5,5,120),0),
+    visibleX:(w*.5-22)/scale
+  };
+}
+function drawSection({ctx,w,h}){
+  const project=sectionTransform(w,h),apply=project.apply;
+  const top=apply(V(0,120)).y,bottom=apply(V(0,5)).y,edge=Math.min(218,project.visibleX);
+  const backdrop=ctx.createLinearGradient(0,0,0,h);
+  backdrop.addColorStop(0,'#252641');backdrop.addColorStop(1,'#171e31');
+  ctx.fillStyle=backdrop;ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='#8b88e414';ctx.fillRect(apply(V(-edge)).x,top,apply(V(edge)).x-apply(V(-edge)).x,bottom-top);
+  ctx.font='11px ui-monospace, monospace';ctx.textBaseline='middle';ctx.textAlign='left';
+  for(const height of [5,20,40,60,80,100,120]){
+    const mark=apply(V(-edge,height)),end=apply(V(edge,height));
+    if(mark.y<12||mark.y>h-15)continue;
+    segment(ctx,mark,end,height===5?'#948ec180':'#aea5df27',1);
+    ctx.fillStyle='#cac1df';ctx.fillText(height+' m',mark.x+4,mark.y-7);
+  }
+  for(let x=Math.ceil(-edge/10)*10;x<=edge;x+=10){
+    const line=apply(V(x));
+    segment(ctx,{x:line.x,y:top},{x:line.x,y:bottom},x===0?'#b0a5e34d':'#aea5df21',1);
+  }
+  if(track.samples.length<2)return;
+  const samples=track.samples;
+  const first=apply(samples[0].p);
+  ctx.beginPath();ctx.moveTo(first.x,first.y);
+  for(let i=1;i<samples.length;i++){
+    const p=apply(samples[i].p);ctx.lineTo(p.x,p.y);
+  }
+  ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=7;ctx.strokeStyle='#704759';ctx.stroke();
+  ctx.lineWidth=3.2;ctx.strokeStyle='#ffcf96';ctx.stroke();
+  if(track.profileAxis){
+    for(let i=1;i<samples.length;i++){
+      const a=samples[i-1],b=samples[i];
+      if((b.p.x-a.p.x)*track.profileAxis.z<-.08)segment(ctx,apply(a.p),apply(b.p),'#edb2ff',3.2);
+    }
+  }
+  drawNodes(ctx,nodes.map(apply),false);
 }
 function planTransform(w,h){
   const scale=Math.min((w-35)/455,(h-35)/380)*zoom;
@@ -655,7 +732,8 @@ function drawPlan(surface){
     ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=7;ctx.strokeStyle='#4e384c';ctx.stroke();
     ctx.lineWidth=3;ctx.strokeStyle='#ffc98f';ctx.stroke();
   }
-  drawNodes(ctx,nodes.map(plan.apply),false);
+  const displayed=track.profileAxis?track.distances.map(s=>at(track,s)):nodes;
+  drawNodes(ctx,displayed.map(plan.apply),false);
   markLoops(ctx,track,plan.apply);
 }
 function profileTransform(w,h){
@@ -693,7 +771,7 @@ function invalidate(){
   editorFrame=requestAnimationFrame(()=>{
     editorFrame=0;
     const sc=surface(editor);if(!sc)return;
-    if(view==='plan')drawPlan(sc);else scene(sc,editCamera(sc.w,sc.h),track,true);
+    if(view==='side')drawSection(sc);else if(view==='plan')drawPlan(sc);else scene(sc,editCamera(sc.w,sc.h),track,true);
     drawProfile();
   });
 }
@@ -703,6 +781,7 @@ function pointOn(canvas,event){
 }
 function worldAt(point,height){
   const w=editor.clientWidth,h=editor.clientHeight;
+  if(view==='side')return sectionTransform(w,h).inverse(point);
   const p=view==='plan'?planTransform(w,h).inverse(point,height):unproject(editCamera(w,h),point,height);
   return p?V(clamp(p.x,-218,218),height,clamp(p.z,-184,184)):null;
 }
@@ -717,13 +796,19 @@ function nearest(points,point,radius,onlyX=false){
 }
 editor.addEventListener('pointerdown',event=>{
   if(event.button!==0||drag||profileDrag||sliderBefore)return;
+  if(layoutMode==='side'&&view==='perspective'&&nodes.length){
+    notice('切到纵切面继续画。');return;
+  }
+  if(tool==='edit'&&((layoutMode==='side')!==(view==='side'))){
+    setView(layoutMode==='side'?'side':'perspective');return;
+  }
   const point=pointOn(editor,event),before=state();
   if(tool==='draw'){
     const start=worldAt(point,14);if(!start)return;
-    drag={pointer:event.pointerId,before,point,start,spacing:8,drawing:true,changed:false};
+    drag={pointer:event.pointerId,before,point,start,spacing:view==='side'?2:8,mode:view==='side'?'side':'plan',drawing:true,changed:false};
   }else{
     const w=editor.clientWidth,h=editor.clientHeight;
-    const project=view==='plan'?planTransform(w,h).apply:p=>projected(editCamera(w,h),p);
+    const project=view==='side'?sectionTransform(w,h).apply:view==='plan'?planTransform(w,h).apply:p=>projected(editCamera(w,h),p);
     const index=nearest(nodes.map(project),point,event.pointerType==='touch'?23:15);
     selected=index;updateUI();invalidate();
     if(index<0)return;
@@ -737,8 +822,8 @@ function extendStroke(point,final){
   const p=worldAt(point,14);
   if(!p||(!drag.changed&&Math.hypot(point.x-drag.point.x,point.y-drag.point.y)<5))return false;
   const last=drag.changed?nodes.at(-1):drag.start,delta=distance(last,p);
-  if(delta<(final?3:drag.spacing))return false;
-  if(!drag.changed){nodes=[drag.start];loops=[];selected=-1;preset=null;drag.changed=true;}
+  if(delta<(final?drag.spacing*.4:drag.spacing))return false;
+  if(!drag.changed){nodes=[drag.start];loops=[];layoutMode=drag.mode;selected=-1;preset=null;drag.changed=true;}
   if(nodes.length>=maxNodes){
     nodes=nodes.filter((_,i)=>i%2===0||i===nodes.length-1);
     drag.spacing*=1.45;
@@ -760,7 +845,9 @@ function moveEditor(event){
   if(!drag.changed&&Math.hypot(point.x-drag.point.x,point.y-drag.point.y)<5)return;
   const original=drag.before.nodes[drag.index],p=worldAt(point,original.y);
   if(!p)return;
-  nodes[drag.index]=V(clamp(original.x+p.x-drag.anchor.x,-218,218),original.y,clamp(original.z+p.z-drag.anchor.z,-184,184));
+  nodes[drag.index]=V(clamp(original.x+p.x-drag.anchor.x,-218,218),
+    view==='side'?clamp(original.y+p.y-drag.anchor.y,5,120):original.y,
+    view==='side'?0:clamp(original.z+p.z-drag.anchor.z,-184,184));
   drag.changed=true;preset=null;updateTrack();
 }
 editor.addEventListener('pointermove',moveEditor);
@@ -786,7 +873,7 @@ function endEditor(event,cancelled){
       restore(previous.before);
       if(!cancelled)notice('再画长一点，就可以试乘。');
     }else{
-      if(previous.drawing)addStarterHill();
+      if(previous.drawing&&previous.mode==='plan')addStarterHill();
       remember(previous.before);
     }
   }else if(previous.drawing&&!cancelled)notice('拖动画一条轨道。');
@@ -824,30 +911,35 @@ function endProfile(event,cancelled){
 profile.addEventListener('pointerup',event=>endProfile(event,false));
 profile.addEventListener('pointercancel',event=>endProfile(event,true));
 profile.addEventListener('lostpointercapture',event=>endProfile(event,true));
-function encodeTrack(points,trackLoops=[]){
-  const data=new DataView(new ArrayBuffer(2+points.length*bytesPerNode+trackLoops.length*2));
-  data.setUint8(0,trackVersion);
+function encodeTrack(points,trackLoops=[],mode='plan'){
+  const header=mode==='side'?3:2;
+  const data=new DataView(new ArrayBuffer(header+points.length*bytesPerNode+trackLoops.length*2));
+  data.setUint8(0,mode==='side'?trackVersion:2);
   data.setUint8(1,points.length);
+  if(mode==='side')data.setUint8(2,1);
   points.forEach(({x,y,z},index)=>{
-    const position=2+index*bytesPerNode;
+    const position=header+index*bytesPerNode;
     data.setInt16(position,Math.round(x*100));
     data.setInt16(position+2,Math.round(y*100));
     data.setInt16(position+4,Math.round(z*100));
   });
-  const offset=2+points.length*bytesPerNode;
+  const offset=header+points.length*bytesPerNode;
   trackLoops.forEach((fraction,i)=>data.setUint16(offset+i*2,Math.round(fraction*65535)));
   const binary=String.fromCharCode(...new Uint8Array(data.buffer));
   return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 function decodeTrack(token){
-  const maxLength=Math.ceil((2+maxNodes*bytesPerNode+maxLoops*2)*4/3);
+  const maxLength=Math.ceil((3+maxNodes*bytesPerNode+maxLoops*2)*4/3);
   if(!token||token.length>maxLength||!/^[A-Za-z0-9_-]+$/.test(token))return null;
   try{
     const binary=atob(token.replace(/-/g,'+').replace(/_/g,'/'));
     const data=new DataView(Uint8Array.from(binary,c=>c.charCodeAt(0)).buffer);
     const version=data.getUint8(0);
-    if(version!==1&&version!==trackVersion)return null;
-    const header=version===1?1:2,count=version===1?(binary.length-1)/bytesPerNode:data.getUint8(1);
+    if(version!==1&&version!==2&&version!==trackVersion)return null;
+    const header=version===1?1:version===2?2:3;
+    if(version===trackVersion&&data.getUint8(2)!==1)return null;
+    const mode=version===trackVersion?'side':'plan';
+    const count=version===1?(binary.length-1)/bytesPerNode:data.getUint8(1);
     if(!Number.isInteger(count)||count<2||count>maxNodes)return null;
     const loopOffset=header+count*bytesPerNode;
     const loopCount=(binary.length-loopOffset)/2;
@@ -857,10 +949,11 @@ function decodeTrack(token){
       const position=header+i*bytesPerNode;
       const point=V(data.getInt16(position)/100,data.getInt16(position+2)/100,data.getInt16(position+4)/100);
       if(Math.abs(point.x)>218||Math.abs(point.z)>184||point.y<5||point.y>120)return null;
+      if(mode==='side')point.z=0;
       points.push(point);
     }
     for(let i=0;i<loopCount;i++)fractions.push(data.getUint16(loopOffset+2*i)/65535);
-    return {nodes:points,loops:cleanLoops(fractions)};
+    return {nodes:points,loops:mode==='side'?[]:cleanLoops(fractions),layoutMode:mode};
   }catch{return null;}
 }
 function finishPendingEdit(){
@@ -890,7 +983,7 @@ function loadSharedTrack(){
     return;
   }
   const shared=decodeTrack(hash.slice(sharePrefix.length));
-  if(!shared||buildTrack(shared.nodes,shared.loops).length<18){
+  if(!shared||buildTrack(shared.nodes,shared.loops,shared.layoutMode).length<18){
     returnToDraft(false);
     notice('这个分享链接无法读取。');
     return;
@@ -899,15 +992,16 @@ function loadSharedTrack(){
   finishPendingEdit();
   personalTrack??={layout:state(),previousUndo:undo.slice(),previousRedo:redo.slice()};
   undo.length=0;redo.length=0;
-  nodes=shared.nodes;loops=shared.loops;preset=null;selected=-1;
+  nodes=shared.nodes;loops=shared.loops;layoutMode=shared.layoutMode;preset=null;selected=-1;
+  view=layoutMode==='side'?'side':'perspective';
   updateTrack();save();
 }
 $('returnDraft').onclick=()=>returnToDraft(true);
 $('shareBtn').onclick=()=>{
   if(!canRide())return;
   const url=new URL(window.location.href);
-  const token=encodeTrack(nodes,loops),shared=decodeTrack(token);
-  if(!shared||buildTrack(shared.nodes,shared.loops).length<18){
+  const token=encodeTrack(nodes,loops,layoutMode),shared=decodeTrack(token);
+  if(!shared||buildTrack(shared.nodes,shared.loops,shared.layoutMode).length<18){
     notice('轨道太短，画长一点就能分享。');
     return;
   }
@@ -942,21 +1036,22 @@ function finishSlider(){
 slider.addEventListener('change',finishSlider);
 slider.addEventListener('blur',finishSlider);
 $('drawTool').onclick=()=>setTool('draw');$('editTool').onclick=()=>setTool('edit');
-$('perspectiveBtn').onclick=()=>setView('perspective');$('planBtn').onclick=()=>setView('plan');
+$('sectionBtn').onclick=()=>setView('side');$('perspectiveBtn').onclick=()=>setView('perspective');$('planBtn').onclick=()=>setView('plan');
 function adjustZoom(multiplier){zoom=clamp(zoom*multiplier,.65,1.8);updateUI();invalidate();}
 $('zoomOut').onclick=()=>adjustZoom(1/1.2);$('zoomIn').onclick=()=>adjustZoom(1.2);
 buttons.undo.onclick=()=>history(undo,redo);buttons.redo.onclick=()=>history(redo,undo);
 buttons.clear.onclick=()=>{
   if(!nodes.length)return;
-  const before=state();nodes=[];loops=[];preset=null;selected=-1;tool='draw';
+  const before=state();nodes=[];loops=[];layoutMode='side';view='side';preset=null;selected=-1;tool='draw';
   updateTrack();remember(before);notice('轨道已清空，可撤销。');
 };
 function loadPreset(name){
   const before=state();preset=name;nodes=nodesFor(name);loops=name==='loop'?[.46]:[];selected=-1;
+  layoutMode=name==='drawn'?'side':'plan';view=name==='drawn'?'side':'perspective';tool='draw';
   updateTrack();remember(before);
 }
 for(const button of document.querySelectorAll('.preset'))button.onclick=()=>loadPreset(button.dataset.preset);
-$('quickDemo').onclick=()=>loadPreset('loop');
+$('quickDemo').onclick=()=>loadPreset('drawn');
 let rideFrame=0,returnFocus=null;
 function showRide(){
   if(!canRide())return;
@@ -1025,6 +1120,12 @@ function drawSpeedStreaks({ctx,w,h},speed,elapsed){
   }
   ctx.restore();
 }
+function sectionSpeedLimit(route,s){
+  if(!route.profileAxis)return speedLimit;
+  const ahead=forward(route,s+7,2.5),behind=forward(route,s+2,2.5);
+  const turn=Math.acos(clamp(dot(ahead,behind),-1,1));
+  return clamp(Math.sqrt(145/Math.max(.05,turn)),11,speedLimit);
+}
 function advanceRide(sim,dt){
   if(sim.paused||sim.finished)return;
   const {route}=sim;
@@ -1041,7 +1142,7 @@ function advanceRide(sim,dt){
     const drive=clamp((target-sim.v)*2.2,0,approach?19:16);
     const acceleration=-13.4*dir.y+drive-.30-.00125*sim.v*sim.v;
     const lowest=loop?13:4;
-    const brakeLimit=Math.min(speedLimit,Math.max(lowest,Math.sqrt(left*48)));
+    const brakeLimit=Math.min(sectionSpeedLimit(route,sim.s),Math.max(lowest,Math.sqrt(left*48)));
     sim.v=clamp(sim.v+acceleration*step,lowest,brakeLimit);
     sim.s=Math.min(route.length,sim.s+sim.v*step);
     sim.elapsed+=step;sim.best=Math.max(sim.best,sim.v);
@@ -1055,15 +1156,18 @@ function renderRide(time){
   ride.last=time;
   advanceRide(ride,dt);
   const sc=surface(rideCanvas);
+  let inverted=false;
   if(sc){
-    scene(sc,rideCamera(sc,route,ride.s,ride.v),route,false,true);
+    const cam=rideCamera(sc,route,ride.s,ride.v);
+    inverted=cam.vertical.y<-.25;
+    scene(sc,cam,route,false,true);
     drawSpeedStreaks(sc,ride.v,ride.elapsed);
     drawHood(sc);
   }
   const percentage=Math.floor(100*ride.s/route.length);
   $('speedVal').textContent=String(Math.round(ride.v*3.6));
   $('ridePercent').textContent=percentage+'%';$('rideProgress').value=percentage;
-  $('ridePhase').textContent=ride.finished?'已到达终点':ride.paused?'已暂停':ride.started<launchDelay?'准备发车':loopAt(route,ride.s)?'回环中':forward(route,ride.s,4).y<-.24?'俯冲中':ride.elapsed<1?'高速发车':'第一排';
+  $('ridePhase').textContent=ride.finished?'已到达终点':ride.paused?'已暂停':ride.started<launchDelay?'准备发车':inverted?'倒转中':loopAt(route,ride.s)?'回环中':forward(route,ride.s,4).y<-.24?'俯冲中':ride.elapsed<1?'高速发车':'第一排';
   if(ride.finished){
     $('pauseBtn').disabled=true;
     $('resultStats').textContent='用时 '+Math.round(ride.elapsed)+' 秒 · 最高时速 '+Math.round(ride.best*3.6)+' km/h';
